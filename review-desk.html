@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tourism news review desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#173631;font:16px/1.5 system-ui}header{background:#133c36;color:#fff;padding:3rem max(5vw,calc((100vw - 1050px)/2))}main{max-width:1100px;margin:auto;padding:24px}h1{font:clamp(2.4rem,5vw,4rem) Georgia;margin:0}header p{max-width:650px}a{color:#165849}label{display:inline-grid;margin:0 18px 14px 0;font-weight:600}select,button{font:inherit;padding:8px;background:white;border:1px solid #859990;border-radius:4px}button{cursor:pointer}#stats{padding:16px;background:#deebe0;font-weight:650}article{padding:15px 0;border-bottom:1px solid #c7d0ca;display:grid;grid-template-columns:1fr auto;gap:12px}article small{display:block;color:#496058}article button{align-self:center}h2{font:1.65rem Georgia}button:focus-visible,select:focus-visible{outline:3px solid teal}footer{margin:2rem 0}
+</style><header><h1>Tourism news review desk</h1><p>Which stories should a South East Queensland tour operator check before a briefing? Compare two screening rules, inspect missed stories and make your own shortlist.</p></header>
+<main><h2>Screen the headlines</h2><p>These 16 fictional headlines have expected decisions so you can measure the trade-off between missed stories and unnecessary reviews.</p>
+<label>Screening rule<select id="rule"><option value="1">Regional context</option><option value="0">Generic keywords</option></select></label>
+<label>Show headlines<select id="filter"><option value="all">All headlines</option><option value="miss">Missed by rule</option><option value="extra">Unnecessary flags</option><option value="flag">Flagged by rule</option><option value="saved">My shortlist</option></select></label>
+<p id="stats" aria-live="polite"></p><div id="rows"></div><footer><button id="download">Download my shortlist</button><p><a href="reports/edition.html">View results on the supplied news exports</a> · <a href="reports/metrics.json">View evaluation data</a></p></footer></main><script>
+const cases=[{"title": "Gold Coast beach closed after storm", "expected": 1, "decisions": [1, 1], "reason": "Gold Coast \u00b7 closed"}, {"title": "Sunshine Coast erosion restricts beach access", "expected": 1, "decisions": [0, 1], "reason": "Sunshine Coast \u00b7 erosion"}, {"title": "Brisbane ferry disruption affects tour meeting point", "expected": 1, "decisions": [0, 1], "reason": "Brisbane \u00b7 disruption"}, {"title": "Noosa shark sighting prompts patrol", "expected": 1, "decisions": [0, 1], "reason": "Noosa \u00b7 shark sighting"}, {"title": "Gold Coast festival celebrates surf history", "expected": 0, "decisions": [0, 0], "reason": "No matching issue phrase"}, {"title": "Sunshine Coast beach closure lifted", "expected": 0, "decisions": [1, 0], "reason": "Context exclusion: lifted"}, {"title": "Brisbane ferry disruption exercise for staff", "expected": 0, "decisions": [0, 0], "reason": "Context exclusion: exercise"}, {"title": "Noosa caf\u00e9 gains waterfront seating", "expected": 0, "decisions": [0, 0], "reason": "No matching issue phrase"}, {"title": "Sydney beach closed after high surf", "expected": 0, "decisions": [1, 0], "reason": "Place outside vocabulary"}, {"title": "Gold Coast heat warning for coastal walkers", "expected": 1, "decisions": [1, 1], "reason": "Gold Coast \u00b7 warning"}, {"title": "Water quality advisory issued at Burleigh Heads", "expected": 1, "decisions": [0, 1], "reason": "Burleigh Heads \u00b7 water quality advisory"}, {"title": "Gold Coast evacuation exhibit opens on Friday", "expected": 0, "decisions": [0, 0], "reason": "No matching issue phrase"}, {"title": "Sunshine Coast patrol changes may affect swimmers", "expected": 1, "decisions": [0, 0], "reason": "No matching issue phrase"}, {"title": "Brisbane public holiday guide released", "expected": 0, "decisions": [0, 0], "reason": "No matching issue phrase"}, {"title": "Gold Coast storm season photo competition opens", "expected": 0, "decisions": [1, 0], "reason": "No matching issue phrase"}, {"title": "Noosa access road blocked ahead of weekend", "expected": 1, "decisions": [0, 1], "reason": "Noosa \u00b7 blocked"}];
+const selected=new Set();
+const el=id=>document.getElementById(id);
+function render(){
+  const rule=Number(el('rule').value), filter=el('filter').value;
+  const flagged=cases.filter(r=>r.decisions[rule]);
+  const missed=cases.filter(r=>r.expected && !r.decisions[rule]);
+  const extra=flagged.filter(r=>!r.expected);
+  el('stats').textContent=flagged.length+' flagged · '+missed.length+' missed · '+extra.length+' unnecessary flags · '+selected.size+' shortlisted';
+  el('rows').replaceChildren();
+  for(const [i,r] of cases.entries()){
+    if(filter==='miss' && !missed.includes(r) || filter==='extra' && !extra.includes(r) || filter==='flag' && !flagged.includes(r) || filter==='saved' && !selected.has(i))continue;
+    const item=document.createElement('article'), text=document.createElement('div'), note=document.createElement('small'), button=document.createElement('button');
+    text.textContent=r.title;
+    note.textContent=(r.decisions[rule]?'Flagged':'Skipped')+' · Expected '+(r.expected?'review':'skip')+' · '+(rule?r.reason:r.decisions[rule]?'Generic keyword matched':'No generic keyword');
+    text.append(note);button.textContent=selected.has(i)?'Remove':'Shortlist';
+    button.onclick=()=>{if(selected.has(i))selected.delete(i);else selected.add(i);render()};
+    item.append(text,button);el('rows').append(item);
+  }
+  if(!el('rows').children.length)el('rows').textContent='No headlines in this view.';
+  el('download').disabled=!selected.size;
+}
+el('rule').onchange=render;el('filter').onchange=render;
+el('download').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob(['Tourism briefing shortlist — fictional demonstration\n\n'+Array.from(selected,i=>'• '+cases[i].title).join('\n')],{type:'text/plain'}));a.href=url;a.download='tourism-shortlist.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+</script></html>

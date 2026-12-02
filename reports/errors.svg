@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" role="img" aria-labelledby="title">
+<title id="title">Synthetic headline triage errors by rule</title>
+<rect width="620" height="260" fill="#f4f8fa"/>
+<g font-family="sans-serif" fill="#142b3d">
+<text x="24" y="36" font-size="22">Synthetic headline triage errors</text>
+<text x="24" y="62" font-size="14">16 evaluation headlines</text>
+<text x="24" y="112" font-size="14">Baseline · False positives</text>
+<rect x="234" y="96" width="150" height="22" fill="#245778"/>
+<text x="394" y="112" font-size="14">3</text>
+<text x="24" y="150" font-size="14">Baseline · Missed items</text>
+<rect x="234" y="134" width="300" height="22" fill="#245778"/>
+<text x="544" y="150" font-size="14">6</text>
+<text x="24" y="188" font-size="14">Regional · False positives</text>
+<rect x="234" y="172" width="0" height="22" fill="#17695d"/>
+<text x="244" y="188" font-size="14">0</text>
+<text x="24" y="226" font-size="14">Regional · Missed items</text>
+<rect x="234" y="210" width="50" height="22" fill="#17695d"/>
+<text x="294" y="226" font-size="14">1</text>
+</g></svg>

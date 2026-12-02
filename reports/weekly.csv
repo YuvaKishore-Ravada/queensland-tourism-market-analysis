@@ -1,0 +1,3 @@
+week_start,synthetic_headlines,expected_review,baseline_flagged,regional_flagged
+2025-02-03,14,7,4,6
+2025-02-10,2,1,1,1
